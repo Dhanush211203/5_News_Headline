@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="5 Headlines a Day — Article">
+
+
+        <!-- ===== Search Bar (trackable: search event) ===== -->
+        <div style="max-width: 800px; margin: 20px auto 0; padding: 0 16px;">
+            <form role="search" class="article-search-bar" id="articleSearchForm" onsubmit="return false;">
+                <span class="search-icon">🔍</span>
+                <input type="search" id="articleSearchInput" placeholder="Search news headlines..." autocomplete="off">
+            </form>
+        </div>
+
+        <div class="nav-bar" style="max-width: 800px; margin: 0 auto; padding: 0 16px;">
+            <a href="javascript:history.back()" class="back-btn">← Back to News</a>
+        </div>
+
+        <!-- ===== Top Ad Banner (trackable: ad_click, ad_view) ===== -->
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 16px;">
+            <div class="ad" data-ad="top-banner" data-ad-id="ad-top-001" id="ad-top-banner">
+                <span class="ad-label">Sponsored</span>
+                <div class="ad-title">📢 Stay ahead with Premium News Insights</div>
+                <p>Get real-time, AI-curated headlines delivered to your inbox daily.</p>
+                <a href="#" class="ad-cta" data-ad-action="cta-click">Learn More →</a>
+            </div>
+        </div>
+
+        <!-- ===== Article Content ===== -->
+        <main class="article-container" id="articleContainer">
+            <!-- Content will be injected by JS -->
+        </main>
+
+        <!-- ===== Mid-Article Ad Banner (trackable: ad_click, ad_view) ===== -->
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 16px;">
+            <div class="advertisement" data-ad="mid-banner" data-ad-id="ad-mid-001" id="ad-mid-banner">
+                <span class="ad-label">Ad</span>
+                <div class="ad-title">🚀 Upgrade to Premium Reading</div>
+                <p>Ad-free experience, bookmark articles, and offline reading mode.</p>
+                <a href="#" class="ad-cta" data-ad-action="cta-click">Try Free for 7 Days</a>
+            </div>
+        </div>
+
+        <!-- ===== Share Buttons (trackable: click, share events) ===== -->
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 16px;">
+            <div class="share-bar" id="shareBar">
+                <a href="#" class="share-btn" data-share="twitter" id="share-twitter" onclick="return false;">🐦
+                    Tweet</a>
+                <a href="#" class="share-btn" data-share="facebook" id="share-facebook" onclick="return false;">📘
+                    Share</a>
+                <a href="#" class="share-btn" data-share="linkedin" id="share-linkedin" onclick="return false;">💼
+                    LinkedIn</a>
+                <a href="#" class="share-btn" data-share="whatsapp" id="share-whatsapp" onclick="return false;">💬
+                    WhatsApp</a>
+                <button class="share-btn" data-share="copy" id="share-copy">📋 Copy Link</button>
+            </div>
+        </div>
+
+        <!-- ===== Related Articles (trackable: click events) ===== -->
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 16px;">
+            <div class="related-articles" id="relatedArticles">
+                <h3>📰 You Might Also Like</h3>
+                <div class="related-list">
+                    <a href="article.html?cat=general&id=0" class="related-item" id="related-1">
+                        <span class="ri-emoji">🌍</span> Latest World News Headlines
+                    </a>
+                    <a href="article.html?cat=general&id=1" class="related-item" id="related-2">
+                        <span class="ri-emoji">💰</span> Business & Finance Updates
+                    </a>
+                    <a href="article.html?cat=general&id=2" class="related-item" id="related-3">
+                        <span class="ri-emoji">🏆</span> Top Sports Stories Today
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Bottom Ad Banner (trackable: ad_click, ad_view) ===== -->
+        <div style="max-width: 800px; margin: 0 auto; padding: 0 16px 20px;">
+            <div class="ad" data-ad="bottom-banner" data-ad-id="ad-bottom-001" id="ad-bottom-banner">
+                <span class="ad-label">Sponsored</span>
+                <div class="ad-title">📱 Download the 5 Headlines App</div>
+                <p>Never miss a beat. Your daily dose of intentional news, right in your pocket.</p>
+                <a href="#" class="ad-cta" data-ad-action="cta-click">Download Now</a>
+            </div>
+        </div>
+
+        
+</Layout>

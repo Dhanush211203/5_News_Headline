@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="5 Headlines a Day — Your Daily News, Simplified">
+
+
+        <!-- ===== Timer ===== -->
+        <div class="timer-bar">
+            <div class="timer-pill">
+                <span class="timer-icon">⏰</span>
+                <span>Next refresh in</span>
+                <span class="timer-value" id="countdown">--:--:--</span>
+            </div>
+        </div>
+
+        <!-- ===== Category Filters ===== -->
+        <nav class="categories" id="categories">
+            <button class="category-btn active" data-category="general"><span class="cat-emoji">🌍</span>
+                General</button>
+            <button class="category-btn" data-category="technology"><span class="cat-emoji">💻</span>
+                Technology</button>
+            <button class="category-btn" data-category="sports"><span class="cat-emoji">⚽</span> Sports</button>
+            <button class="category-btn" data-category="business"><span class="cat-emoji">📈</span> Business</button>
+            <a href="/bbc" class="category-btn"><span class="cat-emoji">🔴</span> BBC</a>
+            <a href="/cnn" class="category-btn"><span class="cat-emoji">📰</span> CNN</a>
+        </nav>
+
+        <!-- ===== Headlines Grid ===== -->
+        <main class="cards-grid" id="cardsGrid">
+            <!-- Cards will be injected by JS -->
+        </main>
+
+        
+</Layout>
