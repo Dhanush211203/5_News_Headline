@@ -4,6 +4,12 @@ interface Props {
 }
 
 const { title } = Astro.props;
+
+// Identity SDK Environment Variables with Fallbacks
+const PUBLIC_IDENTITY_URL = import.meta.env.PUBLIC_IDENTITY_URL || "http://100.68.163.7:8001";
+const PUBLIC_IDENTITY_TOKEN = import.meta.env.PUBLIC_IDENTITY_TOKEN || "-ao-GxaPlHYQSlQ8Dr0RPD-O83r0_xWzrFvVbtq37s8";
+const PUBLIC_IDENTITY_API_DOMAIN = import.meta.env.PUBLIC_IDENTITY_API_DOMAIN || "http://100.68.163.7:8001";
+const IS_DEV = import.meta.env.DEV;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -1074,12 +1080,22 @@ const { title } = Astro.props;
             loadHeadlines('general');
         })();
     </script>
-    <!-- Simple approach — no fetch, no eval needed -->
-    <script is:inline src="http://100.68.163.7:8001/sdk/identity.min.js"></script>
-    <script is:inline>
-        Identity.init('newscode', '-ao-GxaPlHYQSlQ8Dr0RPD-O83r0_xWzrFvVbtq37s8', {
-            apiUrl: '100.68.163.7:8001',
-            debug: true
+    <!-- Load the SDK -->
+    <script is:inline src={`${PUBLIC_IDENTITY_URL}/sdk/identity.min.js`}></script>
+    
+    <!-- Initialize the SDK safely -->
+    <script is:inline define:vars={{ PUBLIC_IDENTITY_TOKEN, PUBLIC_IDENTITY_API_DOMAIN, IS_DEV }}>
+        window.addEventListener('load', function() {
+            if (window.Identity) {
+                Identity.init(
+                    'newscode',
+                    PUBLIC_IDENTITY_TOKEN,
+                    {
+                        apiUrl: PUBLIC_IDENTITY_API_DOMAIN,
+                        debug: IS_DEV
+                    }
+                );
+            }
         });
     </script>
 </body>
