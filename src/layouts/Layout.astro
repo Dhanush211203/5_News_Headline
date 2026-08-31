@@ -5,11 +5,6 @@ interface Props {
 
 const { title } = Astro.props;
 
-// Identity SDK Environment Variables with Fallbacks
-const PUBLIC_IDENTITY_URL = import.meta.env.PUBLIC_IDENTITY_URL || "/identity.min.js";
-const PUBLIC_IDENTITY_TOKEN = import.meta.env.PUBLIC_IDENTITY_TOKEN || "-ao-GxaPlHYQSlQ8Dr0RPD-O83r0_xWzrFvVbtq37s8";
-const PUBLIC_IDENTITY_API_DOMAIN = import.meta.env.PUBLIC_IDENTITY_API_DOMAIN || "https://2986-183-82-25-128.ngrok-free.app";
-const IS_DEV = import.meta.env.DEV;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -1081,18 +1076,18 @@ const IS_DEV = import.meta.env.DEV;
         })();
     </script>
     <!-- Load the SDK -->
-    <script is:inline src={PUBLIC_IDENTITY_URL}></script>
+    <script is:inline src="/identity.min.js"></script>
     
     <!-- Initialize the SDK safely -->
-    <script is:inline define:vars={{ PUBLIC_IDENTITY_TOKEN, PUBLIC_IDENTITY_API_DOMAIN, IS_DEV }}>
+    <script is:inline>
         window.addEventListener('load', function() {
             if (window.Identity) {
                 Identity.init(
                     'newscode',
-                    PUBLIC_IDENTITY_TOKEN,
+                    '-ao-GxaPlHYQSlQ8Dr0RPD-O83r0_xWzrFvVbtq37s8',
                     {
-                        apiUrl: https://6174-2406-7400-bb-d132-1fc6-25b4-83cd-4a9f.ngrok-free.app,
-                        debug: IS_DEV
+                        apiUrl: 'https://6174-2406-7400-bb-d132-1fc6-25b4-83cd-4a9f.ngrok-free.app',
+                        debug: true
                     }
                 );
             }
