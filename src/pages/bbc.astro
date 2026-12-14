@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="5 Headlines a Day — BBC News">
+<Layout title="5 Headlines a Day — BBC News" initialCategory="bbc">
 
 
         <!-- ===== Timer ===== -->
@@ -18,7 +18,7 @@ import Layout from '../layouts/Layout.astro';
         <nav class="categories" id="categories">
             <a href="/" class="category-btn"><span class="cat-emoji">🏠</span> Home</a>
             <button class="category-btn active" data-category="bbc"><span class="cat-emoji">🔴</span> BBC</button>
-            <a href="/cnn" class="category-btn"><span class="cat-emoji">📰</span> CNN</a>
+            <a href="/cnn/" class="category-btn"><span class="cat-emoji">📰</span> CNN</a>
         </nav>
 
         <!-- ===== Headlines Grid ===== -->

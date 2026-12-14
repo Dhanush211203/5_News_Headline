@@ -1,9 +1,16 @@
 ---
 interface Props {
 	title: string;
+	initialCategory?: string;
 }
 
-const { title } = Astro.props;
+const { title, initialCategory = 'general' } = Astro.props;
+
+// Identity config is public by design: the SDK calls its API from the browser.
+// Keep the token limited/rotated; see the README privacy note.
+const identityApiUrl = import.meta.env.PUBLIC_IDENTITY_API_URL || 'https://analytics.tigress.cloud';
+const identityToken = import.meta.env.PUBLIC_IDENTITY_TOKEN || '';
+const identitySiteCode = import.meta.env.PUBLIC_IDENTITY_SITE_CODE || 'newscode';
 
 ---
 <!DOCTYPE html>
@@ -715,6 +722,268 @@ const { title } = Astro.props;
             border-radius: 10px;
         }
 
+        /* ===== Article Page ===== */
+        .article-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 20px 0;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .article-back:hover {
+            text-decoration: underline;
+        }
+
+        .article-full {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .article-kicker {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .article-title {
+            font-size: 28px;
+            line-height: 1.3;
+            letter-spacing: -0.4px;
+            margin: 0 0 12px;
+        }
+
+        .article-meta {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-bottom: 20px;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            background: var(--skeleton-base);
+        }
+
+        .article-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin: 0 0 24px;
+        }
+
+        .article-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            white-space: pre-line;
+        }
+
+        .article-full-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            background: var(--gradient-accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .article-full-link:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .article-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .article-empty p {
+            color: var(--text-secondary);
+            margin: 0 0 20px;
+        }
+
+        .article-search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 800px;
+            margin: 20px auto 0;
+            padding: 10px 14px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .article-search-bar .search-icon {
+            font-size: 16px;
+        }
+
+        .article-search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .nav-bar {
+            margin-top: 8px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .ad {
+            max-width: 800px;
+            margin: 24px auto;
+            padding: 20px;
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            background: var(--bg-glass);
+            text-align: center;
+        }
+
+        .ad-label {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .ad-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .ad p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin: 0 0 14px;
+        }
+
+        .ad-cta {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 10px;
+            background: var(--gradient-accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .share-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 24px 0;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .share-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .related-articles {
+            max-width: 800px;
+            margin: 32px auto;
+        }
+
+        .related-articles h3 {
+            font-size: 18px;
+            margin: 0 0 14px;
+        }
+
+        .related-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .related-item {
+            display: block;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-glass);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .related-item:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .ri-emoji {
+            margin-right: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .article-full {
+                padding: 20px;
+            }
+
+            .article-title {
+                font-size: 22px;
+            }
+        }
+
         /* ===== Print ===== */
         @media print {
 
@@ -728,7 +997,7 @@ const { title } = Astro.props;
     <meta name="google-site-verification" content="wuYLUrwMpceeoonoib0xoH23FWGyYigQ7XVQ3j2AnbY" />
 </head>
 
-<body>
+<body data-initial-category={initialCategory}>
     <!-- Google tag (gtag.js) -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-VSJQHRF3KH"></script>
     <script is:inline>
@@ -758,14 +1027,13 @@ const { title } = Astro.props;
 <!-- ===== Footer ===== -->
         <footer class="app-footer">
             <p>© 2026 5 Headlines a Day · Made with <span class="heart">♥</span></p>
-            <p>Powered by <a href="https://gnews.io" target="_blank" rel="noopener">GNews API</a> · <a
+            <p>Powered by <a href="https://gnews.io" target="_blank" rel="noopener">GNews API</a> and Mothership Publishing · <a
                     href="https://morning-news-brief.vercel.app/"
                     onclick="window.open(this.href, '_blank'); return false;" rel="noopener">Brief News</a></p>
         </footer>
     </div>
 
-    <!-- Load API key from config.js (not committed to Git) -->
-    <script is:inline src="/config.js"></script>
+    <!-- The GNews API key is kept server-side; clients call /api/headlines only. -->
     <script is:inline>
         /* ==============================================================
            5 Headlines a Day — Core Engine
@@ -774,10 +1042,8 @@ const { title } = Astro.props;
 
         // ---- Configuration ----
         const CONFIG = {
-            // API key loaded from config.js — never hardcoded here
-            API_KEY: (typeof ENV !== 'undefined' && ENV.GNEWS_API_KEY) || 'YOUR_API_KEY_HERE',
-            API_BASE: 'https://gnews.io/api/v4',
             HEADLINE_COUNT: 5,
+            MOTHERSHIP_POST_COUNT: 20,
             CACHE_PREFIX: '5headlines_',
             FALLBACK_IMAGE: 'data:image/svg+xml,' + encodeURIComponent(
                 '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" fill="none">' +
@@ -787,6 +1053,12 @@ const { title } = Astro.props;
             )
         };
 
+        const SOURCE_IDS = { bbc: 'bbc.com', cnn: 'cnn.com' };
+        const KNOWN_CATEGORIES = new Set([
+            'general', 'world', 'nation', 'business', 'technology', 'entertainment',
+            'sports', 'science', 'health', 'bbc', 'cnn'
+        ]);
+
         // ---- DOM References ----
         const $grid = document.getElementById('cardsGrid');
         const $countdown = document.getElementById('countdown');
@@ -795,7 +1067,8 @@ const { title } = Astro.props;
         const $categories = document.getElementById('categories');
 
         // ---- State ----
-        let currentCategory = 'general';
+        let currentCategory = document.body.dataset.initialCategory || 'general';
+        let currentArticle = null;
         let countdownInterval = null;
 
         /* =========================
@@ -822,6 +1095,7 @@ const { title } = Astro.props;
            COUNTDOWN TIMER
         ========================= */
         function updateCountdown() {
+            if (!$countdown) return;
             const now = new Date();
             const midnight = new Date(now);
             midnight.setHours(24, 0, 0, 0);
@@ -835,6 +1109,7 @@ const { title } = Astro.props;
         }
 
         function startCountdown() {
+            if (!$countdown) return;
             updateCountdown();
             countdownInterval = setInterval(updateCountdown, 1000);
         }
@@ -842,9 +1117,14 @@ const { title } = Astro.props;
         /* =========================
            LOCAL STORAGE CACHE
         ========================= */
+        function localDateKey(date = new Date()) {
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${date.getFullYear()}-${month}-${day}`;
+        }
+
         function getTodayKey(category) {
-            const today = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
-            return CONFIG.CACHE_PREFIX + category + '_' + today;
+            return CONFIG.CACHE_PREFIX + category + '_' + localDateKey();
         }
 
         function getCachedHeadlines(category) {
@@ -863,7 +1143,7 @@ const { title } = Astro.props;
         function cacheHeadlines(category, articles) {
             try {
                 // Clean old caches (not today)
-                const today = new Date().toISOString().slice(0, 10);
+                const today = localDateKey();
                 for (let i = localStorage.length - 1; i >= 0; i--) {
                     const k = localStorage.key(i);
                     if (k && k.startsWith(CONFIG.CACHE_PREFIX) && k !== CONFIG.CACHE_PREFIX + 'theme') {
@@ -879,54 +1159,138 @@ const { title } = Astro.props;
         }
 
         /* =========================
-           FETCH HEADLINES
+           FETCH HEADLINES (server proxies only)
         ========================= */
-        async function fetchHeadlines(category) {
-            const params = `category=${category}&lang=en&max=${CONFIG.HEADLINE_COUNT}`;
-            let response = null;
+        function categoryToParams(category) {
+            const source = SOURCE_IDS[category];
+            return source
+                ? `sources=${encodeURIComponent(source)}`
+                : `category=${encodeURIComponent(category)}`;
+        }
 
-            if (window.location.hostname !== '' && !window.location.hostname.includes('localhost')) {
-                // Try Vercel API path first
+        async function fetchFromProxies(params) {
+            const urls = [
+                '/api/headlines',
+                '/.netlify/functions/headlines'
+            ];
+            let lastError = null;
+
+            for (const base of urls) {
                 try {
-                    console.log('Attempting Vercel API proxy...');
-                    const res = await fetch(`/api/headlines?${params}`);
-                    const contentType = res.headers.get("content-type");
-                    if (res.ok && contentType && contentType.includes("application/json")) {
-                        response = res;
+                    const response = await fetch(`${base}?${params}`);
+                    if (!response.ok) {
+                        lastError = new Error(`API error: ${response.status}`);
+                        continue;
                     }
-                } catch (e) {
-                    console.log('Vercel proxy failed.');
-                }
-
-                // Try Netlify API path as fallback
-                if (!response) {
-                    try {
-                        console.log('Attempting Netlify proxy...');
-                        const res = await fetch(`/.netlify/functions/headlines?${params}`);
-                        const contentType = res.headers.get("content-type");
-                        if (res.ok && contentType && contentType.includes("application/json")) {
-                            response = res;
-                        }
-                    } catch (e) {
-                        console.log('Netlify proxy failed.');
+                    const contentType = response.headers.get('content-type') || '';
+                    if (!contentType.includes('application/json')) {
+                        lastError = new Error('Proxy returned non-JSON');
+                        continue;
                     }
+                    const data = await response.json();
+                    // GNews returns errors array with 200 status
+                    if (data.errors) throw new Error(data.errors.join(', '));
+                    if (data.error) throw new Error(data.error);
+                    if (!data.articles || data.articles.length === 0) throw new Error('No articles found');
+                    return data.articles.slice(0, CONFIG.HEADLINE_COUNT);
+                } catch (error) {
+                    lastError = error;
                 }
             }
 
-            // Last resort: direct API call (local dev)
-            if (!response) {
-                const url = `${CONFIG.API_BASE}/top-headlines?${params}&apikey=${CONFIG.API_KEY}`;
-                console.log('Using direct API call (local fallback)');
-                response = await fetch(url);
+            throw lastError || new Error('API unavailable');
+        }
+
+        function htmlToText(value) {
+            const documentFragment = new DOMParser().parseFromString(String(value || ''), 'text/html');
+            documentFragment.querySelectorAll('script, style, iframe, object, embed').forEach((node) => node.remove());
+            return (documentFragment.body.innerText || documentFragment.body.textContent || '')
+                .replace(/[ \t]+/g, ' ')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        function normalizeMothershipPost(post) {
+            const categoryGroups = post._embedded?.['wp:term'] || [];
+            const categories = (categoryGroups[0] || []).map((category) => ({
+                name: htmlToText(category.name),
+                slug: String(category.slug || '').toLowerCase()
+            }));
+            const title = htmlToText(post.title?.rendered) || 'Untitled';
+            const excerpt = htmlToText(post.excerpt?.rendered);
+            const content = post.content?.rendered || '';
+            const image = post.featured_image_url || post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
+
+            return {
+                id: post.id,
+                slug: post.slug,
+                title,
+                description: excerpt || htmlToText(content).slice(0, 220),
+                content,
+                publishedAt: post.date,
+                source: { name: post.author || 'Mothership' },
+                image,
+                categories,
+                url: `/article/?slug=${encodeURIComponent(post.slug)}`,
+                externalUrl: post.link || '',
+                cmsArticle: true
+            };
+        }
+
+        async function fetchMothershipPosts({ slug = '', search = '', perPage = CONFIG.MOTHERSHIP_POST_COUNT } = {}) {
+            const query = new URLSearchParams({ per_page: String(perPage) });
+            if (slug) query.set('slug', slug);
+            if (search) query.set('search', search);
+
+            const endpoints = [
+                '/api/mothership-posts',
+                '/.netlify/functions/mothership-posts'
+            ];
+            let lastError = null;
+
+            for (const endpoint of endpoints) {
+                try {
+                    const response = await fetch(`${endpoint}?${query.toString()}`, { cache: 'no-store' });
+                    if (response.status === 404 || response.status === 405) continue;
+
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error || `Mothership API error: ${response.status}`);
+                    if (data.configured === false) return null;
+                    if (!Array.isArray(data.posts)) throw new Error('Mothership returned an unexpected post list.');
+
+                    return data.posts.map(normalizeMothershipPost);
+                } catch (error) {
+                    lastError = error;
+                }
             }
 
-            if (!response.ok) throw new Error(`API error: ${response.status}`);
-            const data = await response.json();
-            // GNews returns errors array with 200 status
-            if (data.errors) throw new Error(data.errors.join(', '));
-            if (data.error) throw new Error(data.error);
-            if (!data.articles || data.articles.length === 0) throw new Error('No articles found');
-            return data.articles.slice(0, CONFIG.HEADLINE_COUNT);
+            if (lastError) throw lastError;
+            return null;
+        }
+
+        function postsForCategory(posts, category) {
+            if (category === 'general') return posts;
+            return posts.filter((post) => post.categories?.some((item) =>
+                item.slug === category || item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === category
+            ));
+        }
+
+        async function fetchHeadlines(category) {
+            const mothershipPosts = await fetchMothershipPosts();
+            if (mothershipPosts) {
+                return postsForCategory(mothershipPosts, category);
+            }
+
+            const params = `${categoryToParams(category)}&lang=en&max=${CONFIG.HEADLINE_COUNT}`;
+            return fetchFromProxies(params);
+        }
+
+        async function fetchSearch(query) {
+            const mothershipPosts = await fetchMothershipPosts({ search: query, perPage: CONFIG.MOTHERSHIP_POST_COUNT });
+            if (mothershipPosts) return mothershipPosts;
+
+            const params = `q=${encodeURIComponent(query)}&lang=en&max=${CONFIG.HEADLINE_COUNT}`;
+            return fetchFromProxies(params);
         }
 
         /* =========================
@@ -941,39 +1305,108 @@ const { title } = Astro.props;
             }
         }
 
-        function renderCards(articles) {
-            $grid.innerHTML = articles.map((article, i) => {
-                const title = article.title || 'Untitled';
-                const source = (article.source && article.source.name) || 'Unknown Source';
-                const desc = article.description || 'No description available.';
-                const url = article.url || '#';
-                const image = article.image || CONFIG.FALLBACK_IMAGE;
-                const date = formatDate(article.publishedAt);
+        function el(tag, props, children) {
+                    const node = document.createElement(tag);
+                    if (props) {
+                        for (const [key, value] of Object.entries(props)) {
+                            if (value === null || value === undefined || value === false) continue;
+                            if (key === 'class') node.className = value;
+                            else if (key === 'dataset') Object.assign(node.dataset, value);
+                            else if (key.startsWith('on') && typeof value === 'function') {
+                                node.addEventListener(key.slice(2).toLowerCase(), value);
+                            } else {
+                                node.setAttribute(key, String(value));
+                            }
+                        }
+                    }
+                    const list = children === undefined ? [] : Array.isArray(children) ? children : [children];
+                    for (const child of list) {
+                        if (child === null || child === undefined || child === false) continue;
+                        node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+                    }
+                    return node;
+                }
 
-                return `
-          <article class="card" id="card-${i + 1}">
-            <div class="card-image">
-              <img src="${image}" alt="${title.replace(/"/g, '&quot;')}" loading="${i === 0 ? 'eager' : 'lazy'}" onerror="this.parentElement.innerHTML='<div class=\\'img-placeholder\\'>🗞️</div>'">
-            </div>
-            <div class="card-body">
-              <span class="featured-badge">⭐ Top Story</span>
-              <div class="card-source">
-                <span class="source-dot"></span>
-                ${source}
-              </div>
-              <h2 class="card-title">${title}</h2>
-              <p class="card-desc">${desc}</p>
-              <div class="card-footer">
-                <span class="card-date">${date}</span>
-                <a href="article.html?cat=${currentCategory}&id=${i}" class="read-more" id="readmore-${i + 1}">
-                  Read More <span class="arrow">→</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        `;
-            }).join('');
-        }
+                function safeImage(value) {
+                    if (!value) return CONFIG.FALLBACK_IMAGE;
+                    try {
+                        const url = new URL(value, window.location.href);
+                        if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+                    } catch (error) {
+                        // Fall through to placeholder
+                    }
+                    return CONFIG.FALLBACK_IMAGE;
+                }
+
+                function buildCard(article, index, category, linkUrl) {
+                    const title = article.title || 'Untitled';
+                    const source = (article.source && article.source.name) || 'Unknown Source';
+                    const desc = article.description || 'No description available.';
+                    const date = formatDate(article.publishedAt);
+                    const href = linkUrl || (article.cmsArticle
+                        ? `/article/?slug=${encodeURIComponent(article.slug)}`
+                        : `/article/?cat=${encodeURIComponent(category)}&id=${index}`);
+
+                    const media = el('div', { class: 'card-image' });
+                    const image = el('img', {
+                        src: safeImage(article.image),
+                        alt: title,
+                        loading: index === 0 ? 'eager' : 'lazy'
+                    });
+                    image.addEventListener('error', () => {
+                        media.replaceChildren(el('div', { class: 'img-placeholder' }, '🗞️'));
+                    });
+                    media.append(image);
+
+                    const body = el('div', { class: 'card-body' }, [
+                        el('span', { class: 'featured-badge' }, '⭐ Top Story'),
+                        el('div', { class: 'card-source' }, [
+                            el('span', { class: 'source-dot' }),
+                            source
+                        ]),
+                        el('h2', { class: 'card-title' }, title),
+                        el('p', { class: 'card-desc' }, desc),
+                        el('div', { class: 'card-footer' }, [
+                            el('span', { class: 'card-date' }, date),
+                            el('a', {
+                                class: 'read-more',
+                                href,
+                                id: `readmore-${index + 1}`
+                            }, [
+                                'Read More ',
+                                el('span', { class: 'arrow' }, '→')
+                            ])
+                        ])
+                    ]);
+
+                    return el('article', { class: 'card', id: `card-${index + 1}` }, [media, body]);
+                }
+
+                function renderCards(articles) {
+                    if (!$grid) return;
+                    $grid.replaceChildren(...articles.map((article, i) => buildCard(article, i, currentCategory)));
+                }
+
+                function renderSearchResults(articles, query) {
+                    const container = document.getElementById('articleContainer');
+                    if (!container) return;
+
+                    const related = document.getElementById('relatedArticles');
+                    if (related) related.hidden = true;
+
+                    const nodes = [
+                        el('h2', { class: 'article-title' }, `Results for “${query}”`)
+                    ];
+                    nodes.push(...articles.map((article, i) => buildCard(article, i, null, article.url || '#')));
+
+                    if (currentArticle) {
+                        const back = el('button', { class: 'retry-btn', type: 'button' }, 'Back to article');
+                        back.addEventListener('click', () => loadArticle());
+                        nodes.push(back);
+                    }
+
+                    container.replaceChildren(...nodes);
+                }
 
         /* =========================
            LOADING SKELETON
@@ -999,15 +1432,16 @@ const { title } = Astro.props;
         /* =========================
            ERROR STATE
         ========================= */
-        function renderError(message) {
-            $grid.innerHTML = `
-        <div class="error-state">
-          <span class="error-icon">😔</span>
-          <h2>Couldn't load headlines</h2>
-          <p>${message || 'Something went wrong while fetching today\'s headlines. Please try again.'}</p>
-          <button class="retry-btn" id="retryBtn" onclick="loadHeadlines(currentCategory, true)">Try Again</button>
-        </div>
-      `;
+        function renderGridError(message) {
+            if (!$grid) return;
+            const node = el('div', { class: 'error-state', role: 'alert' }, [
+                el('span', { class: 'error-icon' }, '😔'),
+                el('h2', {}, "Couldn't load headlines"),
+                el('p', {}, message || "Something went wrong while fetching today's headlines. Please try again."),
+                el('button', { class: 'retry-btn', id: 'retryBtn', type: 'button' }, 'Try Again')
+            ]);
+            $grid.replaceChildren(node);
+            node.querySelector('#retryBtn').addEventListener('click', () => loadHeadlines(currentCategory, true));
         }
 
         /* =========================
@@ -1016,55 +1450,228 @@ const { title } = Astro.props;
         async function loadHeadlines(category, forceRefresh = false) {
             currentCategory = category;
 
-            // Check cache first
-            if (!forceRefresh) {
-                const cached = getCachedHeadlines(category);
-                if (cached) {
-                    renderCards(cached);
-                    return;
-                }
-            }
-
             // Show loading skeleton
             renderSkeleton();
 
             try {
                 const articles = await fetchHeadlines(category);
-                cacheHeadlines(category, articles);
+                if (articles.length === 0) {
+                    renderGridError('No Mothership articles have been published for this category yet.');
+                    return;
+                }
+                if (!articles.some((article) => article.cmsArticle)) cacheHeadlines(category, articles);
                 renderCards(articles);
             } catch (err) {
                 console.error('Failed to load headlines:', err);
-                let errorMsg;
-                if (err.message.toLowerCase().includes('api key')) {
-                    errorMsg = 'API key is missing or invalid. Please check your config.js file.';
-                } else if (err.message === 'No articles found') {
-                    errorMsg = 'No articles found for this category right now. Try another category!';
-                } else {
-                    errorMsg = 'The news API might be temporarily unavailable. Check your internet connection and try again.';
-                }
-                renderError(errorMsg);
+                const errorMsg = err.message === 'No articles found'
+                    ? 'No articles found for this category right now. Try another category!'
+                    : 'Could not load headlines. Check your connection and try again.';
+                renderGridError(errorMsg);
             }
         }
 
         /* =========================
            CATEGORY BUTTONS
         ========================= */
-        $categories.addEventListener('click', (e) => {
-            const btn = e.target.closest('.category-btn');
-            if (!btn) return;
+        if ($categories) {
+            $categories.addEventListener('click', (e) => {
+                const btn = e.target.closest('.category-btn');
+                if (!btn) return;
 
-            const category = btn.dataset.category;
-            if (!category) return; // Allow normal links to work
+                const category = btn.dataset.category;
+                if (!category) return; // Allow normal links to work
 
-            if (category === currentCategory) return;
+                if (category === currentCategory) return;
 
-            // Update active state
-            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+                // Update active state
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
 
-            // Load headlines for this category
-            loadHeadlines(category);
-        });
+                // Load headlines for this category
+                loadHeadlines(category);
+            });
+        }
+
+        /* =========================
+           ARTICLE PAGE
+        ========================= */
+        function renderArticleMessage(container, message, buttonText, href) {
+            const nodes = [
+                el('h2', {}, 'Headline not available'),
+                el('p', {}, message)
+            ];
+            if (href) nodes.push(el('a', { class: 'article-full-link', href }, buttonText));
+            container.replaceChildren(el('div', { class: 'article-empty' }, nodes));
+        }
+
+        function setupShare(article) {
+            const shareUrl = article.url || window.location.href;
+            const title = article.title || '';
+            const links = {
+                twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(title)}`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
+                linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
+                whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title} ${shareUrl}`)}`
+            };
+
+            document.querySelectorAll('[data-share]').forEach((button) => {
+                const kind = button.dataset.share;
+                if (kind === 'copy') {
+                    button.addEventListener('click', async () => {
+                        try {
+                            await navigator.clipboard.writeText(shareUrl);
+                            button.textContent = '✅ Link copied';
+                        } catch (error) {
+                            button.textContent = 'Copy failed';
+                        }
+                    });
+                } else if (links[kind]) {
+                    button.addEventListener('click', (event) => {
+                        event.preventDefault();
+                        window.open(links[kind], '_blank', 'noopener');
+                    });
+                }
+            });
+        }
+
+        function renderArticle(article, articles, category, id) {
+            const container = document.getElementById('articleContainer');
+            if (!container) return;
+
+            const title = article.title || 'Untitled';
+            const source = (article.source && article.source.name) || 'Unknown Source';
+            const description = article.description || 'No description available.';
+            const date = formatDate(article.publishedAt);
+            const sourceUrl = article.url || '#';
+            const articleText = article.cmsArticle ? htmlToText(article.content) : '';
+
+            const image = el('img', {
+                class: 'article-image',
+                src: safeImage(article.image),
+                alt: title
+            });
+            image.addEventListener('error', () => {
+                image.style.display = 'none';
+            });
+
+            const back = el('a', { class: 'article-back', href: '/' }, '← All headlines');
+            const content = el('article', { class: 'article-full' }, [
+                el('div', { class: 'article-kicker' }, source),
+                el('h1', { class: 'article-title' }, title),
+                el('div', { class: 'article-meta' }, `${source} · ${date}`),
+                image,
+                article.cmsArticle
+                    ? el('div', { class: 'article-content' }, articleText || description)
+                    : el('p', { class: 'article-desc' }, description),
+                !article.cmsArticle && sourceUrl !== '#'
+                    ? el('a', {
+                        class: 'article-full-link',
+                        href: sourceUrl,
+                        target: '_blank',
+                        rel: 'noopener noreferrer'
+                    }, `Read full story at ${source}`)
+                    : null
+            ]);
+
+            container.replaceChildren(back, content);
+
+            const relatedSection = document.getElementById('relatedArticles');
+            if (relatedSection) {
+                const list = relatedSection.querySelector('.related-list');
+                if (list) {
+                    list.replaceChildren(...articles.slice(0, CONFIG.HEADLINE_COUNT)
+                        .filter((_, index) => index !== id)
+                        .map((item) => {
+                            const realIndex = articles.indexOf(item);
+                            return el('a', {
+                                class: 'related-item',
+                                href: item.cmsArticle
+                                    ? `/article/?slug=${encodeURIComponent(item.slug)}`
+                                    : `/article/?cat=${encodeURIComponent(category)}&id=${realIndex}`
+                            }, [
+                                el('span', { class: 'ri-emoji' }, '📰'),
+                                item.title || 'Untitled'
+                            ]);
+                        }));
+                }
+                relatedSection.hidden = false;
+            }
+
+            setupShare(article);
+        }
+
+        async function loadArticle() {
+            const container = document.getElementById('articleContainer');
+            if (!container) return;
+
+            const params = new URLSearchParams(window.location.search);
+            const articleSlug = params.get('slug');
+            if (articleSlug) {
+                container.replaceChildren(el('div', { class: 'article-empty' }, el('p', {}, 'Loading article…')));
+                try {
+                    const articles = await fetchMothershipPosts({ slug: articleSlug, perPage: 1 });
+                    const article = articles?.[0];
+                    if (!article) {
+                        renderArticleMessage(container, 'This Mothership article is not available.', 'Back to headlines', '/');
+                        return;
+                    }
+                    currentArticle = article;
+                    renderArticle(article, articles, 'mothership', 0);
+                } catch (error) {
+                    console.error('Failed to load Mothership article:', error);
+                    renderArticleMessage(container, error.message || 'Could not load this article.', 'Back to headlines', '/');
+                }
+                return;
+            }
+
+            const category = params.get('cat') || 'general';
+            const rawId = params.get('id');
+            const id = rawId === null ? NaN : Number.parseInt(rawId, 10);
+
+            if (!KNOWN_CATEGORIES.has(category) || !Number.isInteger(id) || id < 0) {
+                renderArticleMessage(
+                    container,
+                    'This headline link is invalid. Please choose a headline from the latest news.',
+                    'Go to the latest news',
+                    '/'
+                );
+                return;
+            }
+
+            currentCategory = category;
+            container.replaceChildren(el('div', { class: 'article-empty' }, el('p', {}, 'Loading headline…')));
+
+            let articles = getCachedHeadlines(category);
+            if (!articles) {
+                try {
+                    articles = await fetchHeadlines(category);
+                    cacheHeadlines(category, articles);
+                } catch (error) {
+                    console.error('Failed to load article:', error);
+                    renderArticleMessage(
+                        container,
+                        'Could not load this headline. The news service may be unavailable.',
+                        'Back to news',
+                        '/'
+                    );
+                    return;
+                }
+            }
+
+            const article = articles[id];
+            if (!article) {
+                renderArticleMessage(
+                    container,
+                    'That headline is no longer available. Please choose a headline from the latest news.',
+                    'Back to news',
+                    '/'
+                );
+                return;
+            }
+
+            currentArticle = article;
+            renderArticle(article, articles, category, id);
+        }
 
         /* =========================
            INITIALIZE
@@ -1072,25 +1679,56 @@ const { title } = Astro.props;
         (function init() {
             initTheme();
             startCountdown();
-            loadHeadlines('general');
+
+            const searchForm = document.getElementById('articleSearchForm');
+            const searchInput = document.getElementById('articleSearchInput');
+            if (searchForm && searchInput) {
+                searchForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    const query = searchInput.value.trim();
+                    if (!query) return;
+
+                    const container = document.getElementById('articleContainer');
+                    if (!container) return;
+                    container.replaceChildren(el('div', { class: 'article-empty' }, el('p', {}, 'Searching…')));
+
+                    try {
+                        const articles = await fetchSearch(query);
+                        renderSearchResults(articles, query);
+                    } catch (error) {
+                        console.error('Search failed:', error);
+                        container.replaceChildren(el('div', { class: 'article-empty' }, [
+                            el('h2', {}, 'Search failed'),
+                            el('p', {}, 'Could not search headlines. Please try again.'),
+                            el('a', { class: 'article-full-link', href: '/' }, 'Back to news')
+                        ]));
+                    }
+                });
+            }
+
+            if (document.getElementById('articleContainer')) {
+                loadArticle();
+            } else {
+                loadHeadlines(currentCategory);
+            }
         })();
     </script>
     <!-- Load the SDK -->
     <script is:inline src="/identity.min.js"></script>
     
     <!-- Initialize the SDK safely -->
-    <script is:inline>
-        window.addEventListener('load', function() {
-            if (window.Identity) {
-                Identity.init(
-                    'newscode',
-                    '-ao-GxaPlHYQSlQ8Dr0RPD-O83r0_xWzrFvVbtq37s8',
-                    {
-                        apiUrl: 'https://8bb5-183-82-206-27.ngrok-free.app',
-                        debug: true
-                    }
-                );
+    <script define:vars={{ apiUrl: identityApiUrl, token: identityToken, siteCode: identitySiteCode }}>
+        window.addEventListener('load', function () {
+            if (!window.Identity) return;
+            if (!token) {
+                console.warn('[Identity] Token not configured; skipping identity initialization.');
+                return;
             }
+            Identity.init(siteCode, token, {
+                apiUrl: apiUrl,
+                siteCode: siteCode,
+                debug: false
+            });
         });
     </script>
 </body>

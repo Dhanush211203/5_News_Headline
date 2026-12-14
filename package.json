@@ -7,8 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev --host",
+    "prebuild": "node scripts/clean.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "node scripts/smoke-test.js",
+    "check": "npm run build && npm run test",
     "astro": "astro"
   },
   "dependencies": {

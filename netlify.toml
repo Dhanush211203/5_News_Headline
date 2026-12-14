@@ -1,4 +1,11 @@
 [build]
-  publish = "."
-  functions = "netlify/functions"
-  command = "echo \"const ENV = { GNEWS_API_KEY: '$GNEWS_API_KEY' };\" > config.js"
+  publish = "dist"
+  command = "npm run build"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/article.html"
+  to = "/article/"
+  status = 301
