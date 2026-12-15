@@ -1231,7 +1231,7 @@ const identitySiteCode = import.meta.env.PUBLIC_IDENTITY_SITE_CODE || 'newscode'
                 source: { name: post.author || 'Mothership' },
                 image,
                 categories,
-                url: `/article/?slug=${encodeURIComponent(post.slug)}`,
+                url: `/${encodeURIComponent(post.slug)}`,
                 externalUrl: post.link || '',
                 cmsArticle: true
             };
@@ -1344,7 +1344,7 @@ const identitySiteCode = import.meta.env.PUBLIC_IDENTITY_SITE_CODE || 'newscode'
                     const desc = article.description || 'No description available.';
                     const date = formatDate(article.publishedAt);
                     const href = linkUrl || (article.cmsArticle
-                        ? `/article/?slug=${encodeURIComponent(article.slug)}`
+                        ? `/${encodeURIComponent(article.slug)}`
                         : `/article/?cat=${encodeURIComponent(category)}&id=${index}`);
 
                     const media = el('div', { class: 'card-image' });
@@ -1586,7 +1586,7 @@ const identitySiteCode = import.meta.env.PUBLIC_IDENTITY_SITE_CODE || 'newscode'
                             return el('a', {
                                 class: 'related-item',
                                 href: item.cmsArticle
-                                    ? `/article/?slug=${encodeURIComponent(item.slug)}`
+                                    ? `/${encodeURIComponent(item.slug)}`
                                     : `/article/?cat=${encodeURIComponent(category)}&id=${realIndex}`
                             }, [
                                 el('span', { class: 'ri-emoji' }, '📰'),

@@ -1,6 +1,12 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/:slug((?!article$|bbc$|cnn$)[a-z0-9-]+)",
+      "destination": "/article/?slug=:slug"
+    }
+  ],
   "redirects": [
     { "source": "/article.html", "destination": "/article/", "permanent": true }
   ]
