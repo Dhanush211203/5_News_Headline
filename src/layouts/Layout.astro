@@ -1605,7 +1605,17 @@ const identitySiteCode = import.meta.env.PUBLIC_IDENTITY_SITE_CODE || 'newscode'
             if (!container) return;
 
             const params = new URLSearchParams(window.location.search);
-            const articleSlug = params.get('slug');
+            const pathSegments = window.location.pathname.split('/').filter(Boolean);
+            let pathSlug = pathSegments.length === 1 ? pathSegments[0] : '';
+            try {
+                pathSlug = decodeURIComponent(pathSlug);
+            } catch {
+                pathSlug = '';
+            }
+            const reservedPaths = new Set(['article', 'bbc', 'cnn']);
+            const articleSlug = params.get('slug') || (
+                pathSlug && !reservedPaths.has(pathSlug.toLowerCase()) ? pathSlug : null
+            );
             if (articleSlug) {
                 container.replaceChildren(el('div', { class: 'article-empty' }, el('p', {}, 'Loading article…')));
                 try {
